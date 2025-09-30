@@ -1,0 +1,29 @@
+New-Item -ItemType Directory -Path "$env:USERPROFILE\lab2_evidence" -Force
+
+curl.exe -L `
+  -D "$env:USERPROFILE\lab2_evidence\curl_headers.txt" `
+  -o "$env:USERPROFILE\lab2_evidence\curl_body.html" `
+  "http://127.0.0.1:8080/vulnerabilities/brute/?username=user+&password=pass&Login=Login#" `
+  --compressed `
+  -H "User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:143.0) Gecko/20100101 Firefox/143.0" `
+  -H "Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8" `
+  -H "Accept-Language: en-US,en;q=0.5" `
+  -H "Accept-Encoding: gzip, deflate, br, zstd" `
+  -H "Sec-GPC: 1" `
+  -H "Connection: keep-alive" `
+  -H "Referer: http://127.0.0.1:8080/vulnerabilities/brute/" `
+  -H "Cookie: PHPSESSID=odlcb8vmbsi2j99edn77mvhfi1; security=low" `
+  -H "Upgrade-Insecure-Requests: 1" `
+  -H "Sec-Fetch-Dest: document" `
+  -H "Sec-Fetch-Mode: navigate" `
+  -H "Sec-Fetch-Site: same-origin" `
+  -H "Sec-Fetch-User: ?1" `
+  -H "Priority: u=0, i"
+
+Get-ChildItem "$env:USERPROFILE\lab2_evidence"
+
+Get-Content "$env:USERPROFILE\lab2_evidence\curl_headers.txt" -TotalCount 50
+
+Select-String -Path "$env:USERPROFILE\lab2_evidence\curl_headers.txt" -Pattern "Set-Cookie","Location"
+
+Select-String -Path "$env:USERPROFILE\lab2_evidence\curl_body.html" -Pattern "welcome","logout","username and/or password incorrect","login failed" -CaseSensitive:$false
